@@ -26,6 +26,7 @@
   "author": "Alejandro Hernández Murga (Dazenty)",
   "license": "MIT",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "cheerio": "^1.2.0",
     "next": "^15.5.29",
     "react": "^19.3.1",

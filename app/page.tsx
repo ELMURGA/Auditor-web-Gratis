@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { contarAuditoria } from "@/lib/metricas";
 import type { SeoReport } from "@/lib/analyze";
 import { DEVICE_LABEL, type DeviceScore } from "@/lib/score";
 import { Bar, Code, Foot } from "./components/Bar";
@@ -52,6 +53,7 @@ export default function Page() {
     target = target.trim();
     if (!target) return;
     const id = ++run_id.current;
+    contarAuditoria();
     setUrl(target); setActive(target);
     setSeo(null); setPerf(null); setSec(null); setSeoErr(null); setPerfErr(null); setSecErr(null); setSeoBusy(true); setPerfBusy(true); setSecBusy(true);
     const u = new URL(location.href); u.searchParams.set("url", target); history.replaceState(null, "", u);
